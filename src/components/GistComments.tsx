@@ -1,39 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-const GIST_ID = "30c528420d68869dbcf376cd028fe038";
+const GIST_URL =
+  "https://gist.github.com/kartva/30c528420d68869dbcf376cd028fe038";
 
 export function GistComments() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    // Embed the gist which includes its comments
-    const script = document.createElement("script");
-    script.src = `https://gist.github.com/kartva/${GIST_ID}.js`;
-    script.async = true;
-    containerRef.current.appendChild(script);
-
-    return () => {
-      if (containerRef.current) {
-        containerRef.current.innerHTML = "";
-      }
-    };
-  }, []);
-
   return (
     <section className="gist-comments">
       <h2>Comments</h2>
-      <p style={{ fontSize: "14px", color: "#666", marginBottom: "16px" }}>
-        Comments are loaded from the{" "}
-        <a href={`https://gist.github.com/kartva/${GIST_ID}`}>
+      <p>
+        This article is mirrored from a{" "}
+        <a href={GIST_URL} target="_blank" rel="noopener noreferrer">
           GitHub Gist
         </a>
-        . Leave a comment there to have it appear here.
+        . To leave a comment, star the gist, or view the discussion, visit the
+        gist page.
       </p>
-      <div ref={containerRef} />
+      <a
+        href={GIST_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="gist-link-button"
+      >
+        View &amp; Comment on GitHub Gist →
+      </a>
     </section>
   );
 }
