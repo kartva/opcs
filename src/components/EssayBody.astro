@@ -1,0 +1,341 @@
+<article class="essay-body" data-article-body>
+  <p class="lede">
+    OPCS is a LessWrong-inspired longform article site for a single essay, "Optimizing Purdue CS". The
+    implementation being replaced was a static Next.js site that borrowed layout and typography ideas from
+    ForumMagnum while pushing the visual direction slightly softer, more academic, and more editorial.
+  </p>
+
+  <p>The core feeling is:</p>
+  <ul>
+    <li>refined academic essay page</li>
+    <li>cream-paper background instead of pure white</li>
+    <li>restrained, high-contrast typography</li>
+    <li>editorial hero image with layered wash gradients</li>
+    <li>precise spacing and rhythm rather than app-like cards everywhere</li>
+    <li>desktop reading layout with a persistent left rail table of contents</li>
+    <li>mobile interactions that feel translucent, quiet, and integrated with the page</li>
+  </ul>
+
+  <p>This document is intended as a rebuild spec from scratch.</p>
+
+  <h2 id="visual-direction">Visual Direction</h2>
+
+  <h3 id="overall-mood">Overall Mood</h3>
+  <p>
+    The page should feel like a carefully typeset online essay rather than a startup landing page or a generic
+    blog.
+  </p>
+  <ul>
+    <li>Background color is warm off-white / paper cream.</li>
+    <li>Text color is deep brown-charcoal rather than flat black.</li>
+    <li>Shadows are soft and atmospheric, not sharp and commercial.</li>
+    <li>Borders are faint and warm.</li>
+    <li>Motion is subtle: soft fades, slight lift, gentle drawer transitions.</li>
+  </ul>
+
+  <h3 id="typography">Typography</h3>
+  <p>Use a bookish serif for the main article body and the table of contents.</p>
+  <ul>
+    <li>Body font: literary serif, similar to ET Book / TeX Gyre Pagella / Palatino family.</li>
+    <li>UI metadata can use a complementary serif or restrained secondary face, but avoid default sans-heavy UI.</li>
+    <li>Title is large, elegant, and tightly set.</li>
+    <li>Table of contents uses the same serif family as the article body, not a generic sans face.</li>
+    <li>Small metadata text should still feel editorial rather than dashboard-like.</li>
+  </ul>
+
+  <h3 id="color-palette">Color Palette</h3>
+  <p>Suggested palette characteristics:</p>
+  <ul>
+    <li>page background: warm cream</li>
+    <li>main text: dark brown-gray</li>
+    <li>dim text: muted walnut / warm gray</li>
+    <li>links: subdued but readable, with slightly darker hover state</li>
+    <li>panels: translucent cream overlays</li>
+    <li>accent track in ToC: gray rail with a darker reading-progress indicator</li>
+    <li>hero wash: pale beige, foggy ivory, slight cool tint in image backdrop</li>
+  </ul>
+
+  <p>Avoid:</p>
+  <ul>
+    <li>bright saturated accents</li>
+    <li>hard black-and-white contrast everywhere</li>
+    <li>neon or product-UI feeling colors</li>
+  </ul>
+
+  <h2 id="page-layout">Page Layout</h2>
+
+  <h3 id="high-level-structure">High-Level Structure</h3>
+  <p>The page is a single long article with three major zones on desktop:</p>
+  <ol>
+    <li>Left rail: persistent table of contents</li>
+    <li>Center column: hero plus article body</li>
+    <li>Optional empty right breathing space for editorial composition</li>
+  </ol>
+  <p>The center column is the focus. The left rail should remain visible at all times on desktop.</p>
+
+  <h3 id="desktop-composition">Desktop Composition</h3>
+  <ul>
+    <li>Fixed-feeling reading composition with a left rail ToC.</li>
+    <li>Central article column is constrained to a readable essay width.</li>
+    <li>Hero section sits above the article content and is visually dominant.</li>
+    <li>Large margins and open negative space are important.</li>
+  </ul>
+
+  <h3 id="mobile-composition">Mobile Composition</h3>
+  <ul>
+    <li>Main content collapses to a single readable column.</li>
+    <li>Left rail ToC is replaced by an off-canvas drawer.</li>
+    <li>Drawer is opened by a small icon button, not a text button.</li>
+    <li>
+      The trigger should feel like part of the page atmosphere: translucent, softly bordered, lightly blurred,
+      modest corner radius.
+    </li>
+    <li>When the drawer opens, it should fade and slide in smoothly rather than snap.</li>
+    <li>The trigger should fade away when the drawer is open.</li>
+  </ul>
+
+  <h2 id="hero-section">Hero Section</h2>
+
+  <h3 id="hero-image">Hero Image</h3>
+  <p>The article opens with a large hero image:</p>
+  <ul>
+    <li>Purdue Bell Tower photo</li>
+    <li>image fills the hero frame edge to edge</li>
+    <li>image is slightly scaled up for cinematic crop</li>
+    <li>crop favors the tower and surrounding campus architecture</li>
+    <li>hero height is dramatic, around large-screen editorial feature height</li>
+  </ul>
+
+  <h3 id="hero-overlays">Hero Overlays</h3>
+  <p>The image is covered by multiple layered gradients:</p>
+  <ul>
+    <li>horizontal cream wash from left to right so text remains readable</li>
+    <li>vertical bottom wash to fade the image into the article background</li>
+    <li>on mobile, the wash becomes stronger so the image and text coexist cleanly</li>
+  </ul>
+
+  <h3 id="header-panel">Header Panel</h3>
+  <p>The article title and metadata sit inside a translucent cream panel over the hero.</p>
+  <p>Panel characteristics:</p>
+  <ul>
+    <li>soft cream glass effect</li>
+    <li>subtle blur</li>
+    <li>no hard border</li>
+    <li>gentle shadow</li>
+    <li>anchored near the lower-left portion of the hero</li>
+    <li>generous padding</li>
+  </ul>
+
+  <p>Contained metadata:</p>
+  <ul>
+    <li>article title</li>
+    <li>author line</li>
+    <li>date</li>
+  </ul>
+
+  <p>Title treatment:</p>
+  <ul>
+    <li>very large serif</li>
+    <li>balanced line wrapping</li>
+    <li>compact line height</li>
+  </ul>
+
+  <h3 id="image-credit-note">Image Credit Note</h3>
+  <p>There are two credit placements:</p>
+  <ul>
+    <li>Desktop: a small overlay note in the top-right of the hero</li>
+    <li>Mobile: a separate block below the hero</li>
+  </ul>
+
+  <p>Requirements:</p>
+  <ul>
+    <li>right-aligned text on both desktop and mobile</li>
+    <li>no "Image Note" label/header</li>
+    <li>small, quiet editorial caption style</li>
+    <li>desktop version can be lightly translucent</li>
+    <li>mobile version can be a faint cream block with a left border or similar understated note styling</li>
+  </ul>
+
+  <h2 id="article-body">Article Body</h2>
+
+  <h3 id="content-presentation">Content Presentation</h3>
+  <p>The article body is rendered as a polished essay page with:</p>
+  <ul>
+    <li>longform markdown/html content</li>
+    <li>generous line height</li>
+    <li>readable paragraph width</li>
+    <li>strong heading hierarchy</li>
+    <li>typographic spacing tuned for essays, not docs</li>
+  </ul>
+
+  <p>The content area should support:</p>
+  <ul>
+    <li>h2 / h3 / h4 headings</li>
+    <li>paragraphs</li>
+    <li>links</li>
+    <li>lists</li>
+    <li>code</li>
+    <li>tables</li>
+    <li>blockquotes</li>
+    <li>admonitions / GitHub-style alerts</li>
+  </ul>
+
+  <h3 id="content-tone">Content Tone</h3>
+  <p>
+    Although the site is technically simple, the presentation should feel intellectually serious and editorial.
+  </p>
+
+  <h2 id="table-of-contents">Table of Contents</h2>
+
+  <h3 id="desktop-toc">Desktop ToC</h3>
+  <p>The table of contents lives in the left rail and remains visible at all times.</p>
+  <p>Important behaviors:</p>
+  <ul>
+    <li>always visible, never hover-revealed</li>
+    <li>sticky within the viewport</li>
+    <li>uses the article serif font</li>
+    <li>shows the article title at the top</li>
+    <li>shows nested indentation for heading depth</li>
+    <li>highlights the current section</li>
+    <li>includes a vertical reading progress rail</li>
+    <li>the darker progress indicator represents scroll progress through the article</li>
+  </ul>
+
+  <h3 id="overflow-behavior">Overflow Behavior</h3>
+  <p>If the ToC is taller than the viewport:</p>
+  <ul>
+    <li>the ToC must become scrollable</li>
+    <li>the progress rail and list must scroll together as one unit</li>
+    <li>the black/dark progress bar must never visually detach or overflow independently</li>
+  </ul>
+
+  <h3 id="mobile-toc-drawer">Mobile ToC Drawer</h3>
+  <p>On mobile the ToC becomes a left-side drawer.</p>
+  <p>Requirements:</p>
+  <ul>
+    <li>soft fade + slide transition</li>
+    <li>translucent cream background</li>
+    <li>blurred backdrop feel</li>
+    <li>low-contrast shadow</li>
+    <li>no harsh borders</li>
+    <li>close control in top-right of drawer</li>
+    <li>trigger is a hamburger or comparable icon, not the word "Contents"</li>
+    <li>trigger should not be pill-shaped; use modest rounded corners</li>
+  </ul>
+
+  <h2 id="interactive-features">Interactive Features</h2>
+
+  <h3 id="reading-progress">Reading Progress</h3>
+  <p>The ToC includes a vertical rail:</p>
+  <ul>
+    <li>pale base rail</li>
+    <li>darker moving indicator</li>
+    <li>indicator scales to visible reading window and overall progress</li>
+  </ul>
+
+  <h3 id="section-highlighting">Section Highlighting</h3>
+  <p>As the reader scrolls:</p>
+  <ul>
+    <li>current section in the ToC updates</li>
+    <li>active entry changes color</li>
+    <li>active entry may append a small dot marker</li>
+  </ul>
+
+  <h3 id="smooth-anchor-navigation">Smooth Anchor Navigation</h3>
+  <p>Clicking a ToC item:</p>
+  <ul>
+    <li>scrolls smoothly to the target heading</li>
+    <li>positions the heading comfortably in view, not hard against the top edge</li>
+  </ul>
+
+  <h3 id="mobile-drawer-interaction">Mobile Drawer Interaction</h3>
+  <ul>
+    <li>tapping the icon opens the drawer</li>
+    <li>page body behind can be dimmed softly</li>
+    <li>overlay/scrim should be subtle and slightly blurred</li>
+    <li>tapping outside closes the drawer</li>
+    <li>drawer and trigger transitions should feel quiet and refined</li>
+  </ul>
+
+  <h2 id="comments-discussion">Comments / Discussion</h2>
+  <p>The page includes a discussion section at the end of the article backed by GitHub Gist.</p>
+  <p>Behavior:</p>
+  <ul>
+    <li>discussion is rendered in-page for reading</li>
+    <li>writing still happens on GitHub</li>
+    <li>there is a clear "Comment on GitHub" action</li>
+    <li>public gist comments are fetched and displayed inline</li>
+    <li>each comment shows avatar, username, date, and rendered body</li>
+    <li>empty state explains that new replies will appear after posting on GitHub</li>
+    <li>error state falls back to opening the GitHub discussion directly</li>
+  </ul>
+
+  <p>Visual treatment:</p>
+  <ul>
+    <li>discussion section separated by a top border</li>
+    <li>cards are lightly tinted cream panels</li>
+    <li>shadows are very soft</li>
+    <li>typography remains consistent with the rest of the article</li>
+  </ul>
+
+  <h2 id="admonitions-markdown-alerts">Admonitions / Markdown Alerts</h2>
+  <p>The article supports GitHub-style alerts such as:</p>
+  <div class="callout callout--note" role="note" aria-label="Note">
+    <strong>Supported alerts.</strong> note, tip, important, warning, caution.
+  </div>
+  <p>These should appear as polished inline editorial callouts rather than raw GitHub boxes.</p>
+
+  <h2 id="responsive-principles">Responsive Principles</h2>
+
+  <h3 id="desktop">Desktop</h3>
+  <ul>
+    <li>wide hero</li>
+    <li>visible left rail ToC</li>
+    <li>spacious composition</li>
+    <li>generous breathing room</li>
+  </ul>
+
+  <h3 id="mobile">Mobile</h3>
+  <ul>
+    <li>preserve atmosphere, do not collapse into default app chrome</li>
+    <li>hero remains visually rich</li>
+    <li>title panel remains readable over image wash</li>
+    <li>image credit remains visible and right-aligned</li>
+    <li>ToC uses icon trigger and soft drawer</li>
+    <li>article typography remains bookish and not overly cramped</li>
+  </ul>
+
+  <h2 id="implementation-notes-from-the-previous-version">Implementation Notes From the Previous Version</h2>
+  <p>The previous implementation used:</p>
+  <ul>
+    <li>Next.js static export</li>
+    <li>React</li>
+    <li>copied/adapted LessWrong / ForumMagnum components</li>
+    <li>JSS-driven styling</li>
+    <li>markdown content rendered into a styled article shell</li>
+    <li>custom in-page Gist discussion section</li>
+  </ul>
+
+  <p>
+    For a rebuild from scratch, the exact framework is less important than preserving the layout and tone described
+    above.
+  </p>
+
+  <h2 id="rebuild-checklist">Rebuild Checklist</h2>
+  <ul>
+    <li>Single-article essay layout</li>
+    <li>Warm cream editorial palette</li>
+    <li>Large hero image with layered washes</li>
+    <li>Translucent title panel over hero</li>
+    <li>Right-aligned image credits on desktop and mobile</li>
+    <li>Persistent desktop left-rail ToC</li>
+    <li>Serif body font and serif ToC font</li>
+    <li>Scroll-aware highlighted ToC entries</li>
+    <li>Shared-scroll ToC rail and list overflow behavior</li>
+    <li>Soft mobile hamburger-triggered ToC drawer</li>
+    <li>Longform article typography</li>
+    <li>Admonition styling</li>
+    <li>Inline GitHub Gist discussion reader with external write action</li>
+    <li>Smooth, restrained motion throughout</li>
+  </ul>
+</article>

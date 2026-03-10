@@ -1,0 +1,36 @@
+---
+interface Props {
+  gistId?: string;
+  gistUrl?: string;
+}
+
+const { gistId = "", gistUrl = "" } = Astro.props;
+---
+
+<section
+  class="discussion"
+  aria-labelledby="discussion-title"
+  data-discussion
+  data-gist-id={gistId}
+  data-gist-url={gistUrl}
+>
+  <div class="discussion__header">
+    <div>
+      <p class="section-label">Discussion</p>
+      <h2 id="discussion-title">Reader notes and replies</h2>
+    </div>
+    <a class="discussion__link" href={gistUrl || "#"} target="_blank" rel="noreferrer">
+      Comment on GitHub
+    </a>
+  </div>
+
+  <p class="discussion__intro">
+    Replies are posted on GitHub and mirrored here for reading.
+  </p>
+
+  <div class="discussion__status" data-discussion-status>
+    Configure <code>PUBLIC_GIST_ID</code> and <code>PUBLIC_GIST_URL</code> to load comments.
+  </div>
+
+  <div class="discussion__list" data-discussion-list hidden></div>
+</section>
