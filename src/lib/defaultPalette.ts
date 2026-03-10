@@ -107,6 +107,7 @@ export const sansSerifStack = [
 ].join(',')
 
 const serifStackBody = [
+  'TeXGyrePagella',
   'warnock-pro',
   'Palatino',
   '"Palatino Linotype"',

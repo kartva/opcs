@@ -34,7 +34,40 @@
 /* ETBookRoman — used by LessWrong for headings */
 @font-face {
   font-family: "ETBookRoman";
-  src: url("https://res.cloudinary.com/lesswrong-2-0/raw/upload/v1723063815/et-book-roman-line-figures_tvofzs.woff") format("woff");
+  src: url("/opcs/fonts/et-book-roman-line-figures.woff") format("woff");
+  font-display: swap;
+}
+
+/* TeX Gyre Pagella — Palatino-compatible serif served locally */
+@font-face {
+  font-family: "TeXGyrePagella";
+  src: url("/opcs/fonts/texgyrepagella-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeXGyrePagella";
+  src: url("/opcs/fonts/texgyrepagella-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeXGyrePagella";
+  src: url("/opcs/fonts/texgyrepagella-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeXGyrePagella";
+  src: url("/opcs/fonts/texgyrepagella-bolditalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -131,7 +164,7 @@ html {
 }
 
 .gist-comments h2 {
-  font-family: ETBookRoman, warnock-pro, Palatino, "Palatino Linotype",
+  font-family: ETBookRoman, TeXGyrePagella, warnock-pro, Palatino, "Palatino Linotype",
     "Palatino LT STD", "Book Antiqua", Georgia, serif;
   font-size: 26px;
   margin-bottom: 16px;
