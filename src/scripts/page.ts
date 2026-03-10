@@ -22,6 +22,9 @@ const tocTargetSelector =
   "article[data-article-body] h2, article[data-article-body] h3, article[data-article-body] h4, [data-toc-target]";
 const discussionCacheMaxAgeMs = 5 * 60 * 1000;
 const discussionCacheFallbackMaxAgeMs = 7 * 24 * 60 * 60 * 1000;
+const mobileLayoutBreakpointPx = 900;
+const collapsedContextShellWidthPx = 1396;
+const minimumDesktopContextRailWidthPx = 200;
 let scrollSpyObserver: IntersectionObserver | null = null;
 let tocTitleObserver: IntersectionObserver | null = null;
 let progressListenersBound = false;
@@ -218,12 +221,44 @@ const setActiveHeading = (id: string) => {
   }
 };
 
+const shouldUseMobileContextPrompt = () => {
+  if (window.innerWidth <= mobileLayoutBreakpointPx) {
+    return true;
+  }
+
+  const pageShell = document.querySelector<HTMLElement>("[data-page-shell]");
+  const contextRail = document.querySelector<HTMLElement>(".context-rail");
+
+  if (!pageShell || !contextRail) {
+    return false;
+  }
+
+  const shellWidth = pageShell.getBoundingClientRect().width;
+  const contextRailWidth = contextRail.getBoundingClientRect().width;
+
+  return shellWidth <= collapsedContextShellWidthPx || contextRailWidth < minimumDesktopContextRailWidthPx;
+};
+
+const syncContextLayout = () => {
+  const pageShell = document.querySelector<HTMLElement>("[data-page-shell]");
+  const useMobilePrompt = shouldUseMobileContextPrompt();
+
+  pageShell?.classList.toggle(
+    "page-shell--collapsed-context",
+    useMobilePrompt && window.innerWidth > mobileLayoutBreakpointPx
+  );
+
+  return useMobilePrompt;
+};
+
 const updateProgress = () => {
   const article = document.querySelector<HTMLElement>("[data-article-body]");
   const indicator = document.querySelector<HTMLElement>("[data-progress-indicator]");
+  const useMobileContextPrompt = syncContextLayout();
+
   if (!article || !indicator) {
-    updateMobileContextPrompt(null);
-    updateDesktopContextPrompt(null);
+    updateMobileContextPrompt(null, useMobileContextPrompt);
+    updateDesktopContextPrompt(null, useMobileContextPrompt);
     return;
   }
 
@@ -240,8 +275,8 @@ const updateProgress = () => {
   indicator.style.height = `${indicatorHeight}%`;
   indicator.style.top = `${offset}%`;
   syncContextPromptTriggers(progress);
-  updateDesktopContextPrompt(progress);
-  updateMobileContextPrompt(progress);
+  updateDesktopContextPrompt(progress, useMobileContextPrompt);
+  updateMobileContextPrompt(progress, useMobileContextPrompt);
 };
 
 const syncContextPromptTriggers = (progress: number) => {
@@ -257,11 +292,11 @@ const syncContextPromptTriggers = (progress: number) => {
   }
 };
 
-const updateDesktopContextPrompt = (progress: number | null) => {
+const updateDesktopContextPrompt = (progress: number | null, useMobilePrompt: boolean) => {
   const rail = document.querySelector<HTMLElement>(".context-rail");
   if (!rail) return;
 
-  if (window.innerWidth <= 1180 || desktopContextDismissed || progress === null) {
+  if (useMobilePrompt || desktopContextDismissed || progress === null) {
     rail.classList.remove("is-visible");
     rail.setAttribute("aria-hidden", "true");
     return;
@@ -272,11 +307,11 @@ const updateDesktopContextPrompt = (progress: number | null) => {
   rail.setAttribute("aria-hidden", isVisible ? "false" : "true");
 };
 
-const updateMobileContextPrompt = (progress: number | null) => {
+const updateMobileContextPrompt = (progress: number | null, useMobilePrompt: boolean) => {
   const prompt = document.querySelector<HTMLElement>("[data-mobile-context-prompt]");
   if (!prompt) return;
 
-  if (window.innerWidth > 900 || mobileContextDismissed || progress === null) {
+  if (!useMobilePrompt || mobileContextDismissed || progress === null) {
     prompt.classList.remove("is-visible");
     prompt.setAttribute("aria-hidden", "true");
     return;
@@ -293,7 +328,7 @@ const setupMobileContextPrompt = () => {
 
   dismissButton.addEventListener("click", () => {
     mobileContextDismissed = true;
-    updateMobileContextPrompt(null);
+    updateMobileContextPrompt(null, syncContextLayout());
   });
 };
 
@@ -303,7 +338,7 @@ const setupDesktopContextPrompt = () => {
 
   dismissButton.addEventListener("click", () => {
     desktopContextDismissed = true;
-    updateDesktopContextPrompt(null);
+    updateDesktopContextPrompt(null, syncContextLayout());
   });
 };
 
