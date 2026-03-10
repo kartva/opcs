@@ -81,8 +81,8 @@ const styles = defineStyles("ArticlePage", (theme: ThemeType) => ({
   headerPanel: {
     maxWidth: 520,
     padding: "26px 28px 20px",
-    background: "rgba(248, 244, 237, 0.88)",
-    backdropFilter: "blur(14px)",
+    background: "rgba(248, 244, 237, 0.94)",
+    backdropFilter: "blur(3px)",
     boxShadow: "0 18px 45px rgba(54, 42, 29, 0.14)",
     textShadow: "none",
     "& .LWPostsPageTitle-root": {
@@ -125,8 +125,8 @@ const styles = defineStyles("ArticlePage", (theme: ThemeType) => ({
     zIndex: 2,
     maxWidth: 230,
     padding: "12px 14px",
-    background: "rgba(248, 244, 237, 0.8)",
-    backdropFilter: "blur(10px)",
+    background: "rgba(248, 244, 237, 0.9)",
+    backdropFilter: "blur(2px)",
     color: "rgba(66, 50, 35, 0.86)",
     fontSize: 12,
     lineHeight: 1.6,
