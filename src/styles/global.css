@@ -108,8 +108,8 @@ code {
 .toc-rail__title {
   margin: 0 0 1.2rem;
   max-width: 14ch;
-  font-size: 1.45rem;
-  line-height: 1.12;
+  font-size: 1.35rem;
+  line-height: 1.16;
   font-weight: 500;
 }
 
@@ -197,8 +197,8 @@ code {
 .context-rail__copy {
   margin: 0;
   color: var(--text-dim);
-  font-size: 1.14rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.5;
 }
 
 .context-rail__copy a {
@@ -276,7 +276,7 @@ code {
   align-items: center;
   gap: 0.42rem;
   color: var(--text-dim);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   line-height: 1.45;
   text-decoration: none;
   transition: color 180ms ease;
@@ -366,7 +366,7 @@ code {
   gap: 0.6rem 1rem;
   color: var(--text-dim);
   font-family: var(--ui);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
 }
 
 .hero__credit {
@@ -411,8 +411,8 @@ code {
 }
 
 .essay-body {
-  font-size: 1.16rem;
-  line-height: 1.95;
+  font-size: 1.125rem;
+  line-height: 1.444;
 }
 
 .essay-body > * {
@@ -420,8 +420,8 @@ code {
 }
 
 .essay-body .lede {
-  font-size: clamp(1.28rem, 2.1vw, 1.56rem);
-  line-height: 1.82;
+  font-size: clamp(1.2rem, 1.9vw, 1.42rem);
+  line-height: 1.5;
   color: #493a2d;
 }
 
@@ -445,18 +445,18 @@ code {
 }
 
 .essay-body h2 {
-  margin: 4.8rem 0 1.3rem;
-  font-size: clamp(2rem, 3.2vw, 3rem);
+  margin: 2.8rem 0 1.3rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
 }
 
 .essay-body h3 {
   margin: 2.75rem 0 0.95rem;
-  font-size: clamp(1.42rem, 2vw, 1.85rem);
+  font-size: clamp(1.32rem, 1.8vw, 1.68rem);
 }
 
 .essay-body h4 {
   margin: 2rem 0 0.8rem;
-  font-size: 1.2rem;
+  font-size: 1.08rem;
 }
 
 .heading-permalink {
@@ -594,7 +594,7 @@ code {
 
 .discussion__header h2 {
   margin: 0;
-  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
   font-weight: 500;
 }
 
@@ -687,8 +687,8 @@ code {
 }
 
 .comment-card__body {
-  font-size: 1.03rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .comment-card__body p {
@@ -792,8 +792,8 @@ code {
 .mobile-context-prompt__copy {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .mobile-context-prompt__copy a {
@@ -1018,17 +1018,17 @@ code {
   }
 
   .essay-body {
-    font-size: 1.04rem;
-    line-height: 1.84;
+    font-size: 1.125rem;
+    line-height: 1.444;
   }
 
   .essay-body h2 {
     margin-top: 3.7rem;
-    font-size: 1.85rem;
+    font-size: 1.72rem;
   }
 
   .essay-body h3 {
-    font-size: 1.36rem;
+    font-size: 1.28rem;
   }
 
   .discussion__header {
