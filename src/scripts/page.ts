@@ -25,6 +25,10 @@ const discussionCacheFallbackMaxAgeMs = 7 * 24 * 60 * 60 * 1000;
 let scrollSpyObserver: IntersectionObserver | null = null;
 let tocTitleObserver: IntersectionObserver | null = null;
 let progressListenersBound = false;
+let desktopContextDismissed = false;
+let mobileContextDismissed = false;
+let desktopContextTriggered = false;
+let mobileContextTriggered = false;
 const permalinkHeadingSelector = "article[data-article-body] h2, article[data-article-body] h3, article[data-article-body] h4, .discussion__header h2";
 
 const createSlug = (value: string) =>
@@ -217,7 +221,11 @@ const setActiveHeading = (id: string) => {
 const updateProgress = () => {
   const article = document.querySelector<HTMLElement>("[data-article-body]");
   const indicator = document.querySelector<HTMLElement>("[data-progress-indicator]");
-  if (!article || !indicator) return;
+  if (!article || !indicator) {
+    updateMobileContextPrompt(null);
+    updateDesktopContextPrompt(null);
+    return;
+  }
 
   const viewportHeight = window.innerHeight;
   const rect = article.getBoundingClientRect();
@@ -231,6 +239,72 @@ const updateProgress = () => {
 
   indicator.style.height = `${indicatorHeight}%`;
   indicator.style.top = `${offset}%`;
+  syncContextPromptTriggers(progress);
+  updateDesktopContextPrompt(progress);
+  updateMobileContextPrompt(progress);
+};
+
+const syncContextPromptTriggers = (progress: number) => {
+  const triggerHeading = document.getElementById("a-note-before-you-read");
+  const viewportHeight = window.innerHeight;
+  const hasReachedTrigger = triggerHeading
+    ? triggerHeading.getBoundingClientRect().top <= viewportHeight * 0.45
+    : progress >= 0.08;
+
+  if (hasReachedTrigger) {
+    desktopContextTriggered = true;
+    mobileContextTriggered = true;
+  }
+};
+
+const updateDesktopContextPrompt = (progress: number | null) => {
+  const rail = document.querySelector<HTMLElement>(".context-rail");
+  if (!rail) return;
+
+  if (window.innerWidth <= 1180 || desktopContextDismissed || progress === null) {
+    rail.classList.remove("is-visible");
+    rail.setAttribute("aria-hidden", "true");
+    return;
+  }
+
+  const isVisible = desktopContextTriggered;
+  rail.classList.toggle("is-visible", isVisible);
+  rail.setAttribute("aria-hidden", isVisible ? "false" : "true");
+};
+
+const updateMobileContextPrompt = (progress: number | null) => {
+  const prompt = document.querySelector<HTMLElement>("[data-mobile-context-prompt]");
+  if (!prompt) return;
+
+  if (window.innerWidth > 900 || mobileContextDismissed || progress === null) {
+    prompt.classList.remove("is-visible");
+    prompt.setAttribute("aria-hidden", "true");
+    return;
+  }
+
+  const isVisible = mobileContextTriggered;
+  prompt.classList.toggle("is-visible", isVisible);
+  prompt.setAttribute("aria-hidden", isVisible ? "false" : "true");
+};
+
+const setupMobileContextPrompt = () => {
+  const dismissButton = document.querySelector<HTMLElement>("[data-mobile-context-dismiss]");
+  if (!dismissButton) return;
+
+  dismissButton.addEventListener("click", () => {
+    mobileContextDismissed = true;
+    updateMobileContextPrompt(null);
+  });
+};
+
+const setupDesktopContextPrompt = () => {
+  const dismissButton = document.querySelector<HTMLElement>("[data-context-dismiss]");
+  if (!dismissButton) return;
+
+  dismissButton.addEventListener("click", () => {
+    desktopContextDismissed = true;
+    updateDesktopContextPrompt(null);
+  });
 };
 
 const setupScrollSpy = () => {
@@ -476,6 +550,8 @@ const init = () => {
   setupPermalinkButtons();
   setupTocTitleVisibility();
   setupDrawer();
+  setupDesktopContextPrompt();
+  setupMobileContextPrompt();
   void setupDiscussion();
 };
 

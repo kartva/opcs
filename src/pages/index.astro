@@ -60,6 +60,41 @@ const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? defaultGistUrl;
         <Discussion gistId={gistId} gistUrl={gistUrl} />
       </div>
     </section>
+
+    <aside class="context-rail" aria-label="Related information">
+      <div class="context-rail__inner">
+        <button class="context-rail__dismiss" type="button" aria-label="Dismiss voting prompt" data-context-dismiss>
+          <span></span>
+          <span></span>
+        </button>
+        <p class="context-rail__eyebrow">Was this helpful?</p>
+        <p class="context-rail__copy">
+          <a href="https://my.cs.purdue.edu/info/voting">
+            The Outstanding Service to the Department award voting is open.
+          </a>
+        </p>
+      </div>
+    </aside>
+
+    <div class="mobile-context-prompt" aria-hidden="true" data-mobile-context-prompt>
+      <div class="mobile-context-prompt__inner">
+        <button
+          class="mobile-context-prompt__dismiss"
+          type="button"
+          aria-label="Dismiss voting prompt"
+          data-mobile-context-dismiss
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <p class="mobile-context-prompt__eyebrow">Was this helpful?</p>
+        <p class="mobile-context-prompt__copy">
+          <a href="https://my.cs.purdue.edu/info/voting">
+            The Outstanding Service to the Department award voting is open.
+          </a>
+        </p>
+      </div>
+    </div>
   </main>
 
   <script>
