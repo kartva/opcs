@@ -4,3 +4,8 @@ dist
 .bun
 .direnv
 .env
+.env.local
+.env.*
+!.env.example
+.vercel
+.DS_Store

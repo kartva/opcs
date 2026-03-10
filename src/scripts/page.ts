@@ -79,6 +79,27 @@ const setActiveHeading = (id: string) => {
     const isActive = link.dataset.targetId === id;
     link.classList.toggle("is-active", isActive);
     link.setAttribute("aria-current", isActive ? "true" : "false");
+
+    if (!isActive) continue;
+
+    const scrollParent = link.closest<HTMLElement>("[data-toc-scroll], .toc-list--mobile");
+    if (!scrollParent) continue;
+
+    const linkTop = link.offsetTop;
+    const linkBottom = linkTop + link.offsetHeight;
+    const visibleTop = scrollParent.scrollTop;
+    const visibleBottom = visibleTop + scrollParent.clientHeight;
+    const padding = 28;
+
+    if (linkTop >= visibleTop + padding && linkBottom <= visibleBottom - padding) {
+      continue;
+    }
+
+    const targetTop = linkTop - scrollParent.clientHeight / 2 + link.offsetHeight / 2;
+    scrollParent.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth"
+    });
   }
 };
 

@@ -123,6 +123,19 @@ code {
   grid-template-columns: 10px minmax(0, 1fr);
   gap: 16px;
   padding-right: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.toc-rail__scroll::-webkit-scrollbar,
+.toc-list--mobile::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.toc-list--mobile {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .toc-progress {
@@ -351,7 +364,7 @@ code {
 .essay-body blockquote,
 .essay-body table,
 .essay-body pre,
-.essay-body .callout {
+.essay-body .admonition {
   margin: 1.25rem 0;
 }
 
@@ -414,28 +427,64 @@ code {
   border-bottom: 0;
 }
 
-.callout {
-  padding: 1rem 1.15rem;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  background: rgba(250, 244, 234, 0.86);
-  box-shadow: var(--shadow-soft);
+.admonition {
+  position: relative;
+  padding: 1.15rem 1.2rem 1.05rem 1.35rem;
+  border: 1px solid rgba(111, 88, 62, 0.14);
+  border-left-width: 3px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.72), rgba(248, 241, 230, 0.9)),
+    rgba(249, 242, 231, 0.82);
+  box-shadow: 0 12px 28px rgba(77, 56, 36, 0.06);
 }
 
-.callout--note {
-  border-left: 4px solid rgba(85, 96, 120, 0.32);
+.admonition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(126, 101, 75, 0.06), transparent 22%);
+  pointer-events: none;
 }
 
-.callout--tip {
-  border-left: 4px solid rgba(86, 120, 98, 0.38);
+.admonition > * {
+  position: relative;
+  z-index: 1;
 }
 
-.callout--important {
-  border-left: 4px solid rgba(119, 92, 58, 0.42);
+.admonition__label {
+  margin: 0 0 0.45rem;
+  color: var(--text-soft);
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.callout--warning {
-  border-left: 4px solid rgba(150, 104, 66, 0.42);
+.admonition__content > :first-child {
+  margin-top: 0;
+}
+
+.admonition__content > :last-child {
+  margin-bottom: 0;
+}
+
+.admonition--note {
+  border-left-color: rgba(104, 113, 133, 0.46);
+}
+
+.admonition--tip {
+  border-left-color: rgba(101, 122, 94, 0.5);
+}
+
+.admonition--important {
+  border-left-color: rgba(130, 96, 63, 0.54);
+}
+
+.admonition--warning,
+.admonition--caution {
+  border-left-color: rgba(146, 104, 66, 0.58);
 }
 
 .discussion {
