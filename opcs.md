@@ -63,7 +63,7 @@ I see a lot of fellow undergraduates make the following mistakes:
 
 ## Why should you read this?
 I started attending Purdue as a Computer Science major and Honors College student in Fall 2023.
-I'm on track to graduate within 5 semesters (2 1/2 years) with a [~~4.0~~](#semester-4-spring-2025-22-credit-hours) 3.95 GPA so far,
+I'm on track to graduate within 5 semesters (2½ years) with a [~~4.0~~](#semester-4-spring-2025-22-credit-hours) 3.95 GPA so far,
 and am generally told by people that [I have done things they consider impressive while at Purdue](https://github.com/kartva/).
 
 This document is a distillation of my experiences which I believe will be helpful for people who are ambitious
