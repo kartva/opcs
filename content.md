@@ -8,52 +8,6 @@
 > [!TIP]
 > A reader wrote [a half-rebuttal/half-complementary document](https://github.com/Bearly-Codes/IdiotsGuidetoPurdue) that's double(!) the length of this one. I recommend checking it out _after_ reading this document.
 
-# Optimizing Purdue CS
-
-- [Why am I writing this?](#why-am-i-writing-this)
-- [Why should you read this?](#why-should-you-read-this)
-- [Who is this for?](#who-is-this-for)
-- [A Note Before You Read](#a-note-before-you-read)
-- [Test-outs and Credits](#test-outs-and-credits)
-  - [Credits from High School](#credits-from-high-school)
-  - [The CS 180 Test-out](#the-cs-180-test-out)
-  - [Other Test-outs](#other-test-outs)
-- [You and Your Academic Advisor](#you-and-your-academic-advisor)
-- [Writing Emails is a Superpower](#writing-emails-is-a-superpower)
-  - [Using LLMs to write emails](#using-llms-to-write-emails)
-  - [Example Email Applying for Research](#example-email-applying-for-research)
-- [The Core CS Curriculum](#the-core-cs-curriculum)
-- [Taking Exciting Courses](#taking-exciting-courses)
-  - [The Case Against Easy Courses](#the-case-against-easy-courses)
-- [Asking Professors for Research Opportunities](#asking-professors-for-research-opportunities)
-    - [If you're very serious about high-level pure CS research](#if-youre-very-serious-about-high-level-pure-cs-research)
-    - [If your interests lie elsewhere](#if-your-interests-lie-elsewhere)
-    - [A note on Professors of Practice](#a-note-on-professors-of-practice)
-- [Talking to Exciting People](#talking-to-exciting-people)
-  - [Classes](#classes)
-  - [CS Departmental Seminars, Colloquiums, Scholarly Talks and Reading Groups](#cs-departmental-seminars-colloquiums-scholarly-talks-and-reading-groups)
-  - [Clubs and Extracurricular Activities](#clubs-and-extracurricular-activities)
-- [Major Metastrategy](#major-metastrategy)
-  - [Graduation Timelines](#graduation-timelines)
-  - [Summer Classes](#summer-classes)
-  - [Dual Majoring, Minoring, or Specializing](#dual-majoring-minoring-or-specializing)
-- [Appendix A - Course Reviews](#appendix-a---course-reviews)
-- [Appendix B - The LLM Question/Application](#appendix-b---the-llm-questionapplication)
-- [Appendix C - Do you need an academic focus?](#appendix-c---do-you-need-an-academic-focus)
-- [Appendix D - My Degree Plan](#appendix-d---my-degree-plan)
-  - [Transfer Credits (27 credit hours)](#transfer-credits-27-credit-hours)
-  - [Semester 1: Fall 2023 (18 credit hours)](#semester-1-fall-2023-18-credit-hours)
-  - [Semester 2: Spring 2024 (19 credit hours)](#semester-2-spring-2024-19-credit-hours)
-  - [Summer 2024](#summer-2024)
-  - [Semester 3: Fall 2024 (21 credit hours)](#semester-3-fall-2024-21-credit-hours)
-  - [Semester 4: Spring 2025 (22 credit hours)](#semester-4-spring-2025-22-credit-hours)
-  - [Summer 2025](#summer-2025)
-  - [Fall 2025](#fall-2025)
-  - [Semester 6: Spring 2026 (21 credit hours)](#semester-6-spring-2026-21-credit-hours)
-- [Appendix E - Bias Disclosure and Invitation to Contribute](#appendix-e---bias-disclosure-and-invitation-to-contribute)
-- [Credits and Contributor Acknowledgements](#credits-and-contributor-acknowledgements)
-- [For advisors who want to share this with their students](#for-advisors-who-want-to-share-this-with-their-students)
-
 ## Why am I writing this?
 I see a lot of fellow undergraduates make the following mistakes:
 - Take classes they don't enjoy and therefore don't excel at.

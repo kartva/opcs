@@ -36,6 +36,12 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "src/components/hooks/**/*",
+    "src/components/posts/**/*",
+    "src/lib/hooks/**/*",
+    "src/lib/scrollUtils.ts",
+    "src/lib/tableOfContents.ts",
+    "src/lib/utils/domUtil.ts"
   ]
 }

@@ -3,10 +3,10 @@ import path from "path";
 import { Article } from "@/components/Article";
 
 export default function Home() {
-  const markdown = fs.readFileSync(
-    path.join(process.cwd(), "content.md"),
+  const html = fs.readFileSync(
+    path.join(process.cwd(), "content.html"),
     "utf-8"
   );
 
-  return <Article markdown={markdown} />;
+  return <Article html={html} />;
 }

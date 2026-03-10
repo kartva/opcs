@@ -1,91 +1,100 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
-import rehypeRaw from "rehype-raw";
-import rehypeAlerts from "@/lib/rehype-alerts";
-import { TableOfContents, TocEntry } from "./TableOfContents";
+import { useEffect, useRef, useState } from "react";
+import { CENTRAL_COLUMN_WIDTH } from "@/lib/constants";
+import { defineStyles, useStyles } from "@/lib/useStyles";
+import { TableOfContents, TocSection } from "./TableOfContents";
+import ContentStyles from "./common/ContentStyles";
 import { GistComments } from "./GistComments";
+import MultiToCLayout from "./lw/MultiToCLayout";
+import PostsPagePostHeader from "./lw/PostsPagePostHeader";
 
 interface ArticleProps {
-  markdown: string;
+  html: string;
 }
 
-export function Article({ markdown }: ArticleProps) {
-  const [tocEntries, setTocEntries] = useState<TocEntry[]>([]);
-  const [activeId, setActiveId] = useState<string>("");
+const styles = defineStyles("ArticlePage", (theme: ThemeType) => ({
+  centralColumn: {
+    marginLeft: "auto",
+    marginRight: "auto",
+    maxWidth: CENTRAL_COLUMN_WIDTH,
+  },
+  postBody: {
+    width: "100%",
+  },
+  postContent: {
+    marginBottom: 40,
+  },
+  articleColumn: {
+    minWidth: 0,
+  },
+}));
+
+export function Article({ html }: ArticleProps) {
+  const title = "Optimizing Purdue CS";
+  const classes = useStyles(styles);
+  const [tocSections, setTocSections] = useState<TocSection[]>([]);
   const articleRef = useRef<HTMLDivElement>(null);
+  const postedAt = "2025-03-09T00:00:00.000Z";
 
   // Build TOC entries after render
   useEffect(() => {
     if (!articleRef.current) return;
-    const headings = articleRef.current.querySelectorAll("h1, h2, h3");
-    const entries: TocEntry[] = [];
+    const headings = articleRef.current.querySelectorAll("h2, h3, h4");
+    const sections: TocSection[] = [];
     headings.forEach((el) => {
       const id = el.id;
       if (!id) return;
       const depth = parseInt(el.tagName[1], 10);
-      // Skip h1 (the main title)
-      if (depth === 1) return;
-      entries.push({
-        id,
-        text: el.textContent || "",
-        depth,
+      // level: 1=h2, 2=h3, 3=h4 (matches LW's indentLevel scheme)
+      sections.push({
+        anchor: id,
+        title: el.textContent || "",
+        level: depth - 1,
       });
     });
-    setTocEntries(entries);
-  }, [markdown]);
+    setTocSections(sections);
+  }, [html]);
 
-  // Intersection observer for active heading tracking
-  const handleActiveChange = useCallback((id: string) => {
-    setActiveId(id);
-  }, []);
-
-  useEffect(() => {
-    if (!articleRef.current) return;
-    const headings = articleRef.current.querySelectorAll("h2, h3");
-    if (headings.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Find the topmost visible heading
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) =>
-              a.boundingClientRect.top - b.boundingClientRect.top
-          );
-
-        if (visible.length > 0) {
-          handleActiveChange(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-20px 0px -70% 0px",
-        threshold: 0,
-      }
-    );
-
-    headings.forEach((h) => observer.observe(h));
-    return () => observer.disconnect();
-  }, [tocEntries, handleActiveChange]);
-
-  return (
-    <div className="page-wrapper">
-      <TableOfContents entries={tocEntries} activeId={activeId} />
-      <main className="article-column">
-        <article className="article-body" ref={articleRef}>
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            rehypePlugins={[rehypeRaw, rehypeSlug, rehypeAlerts]}
+  const centralColumn = (
+      <main className={`${classes.centralColumn} ${classes.articleColumn}`}>
+        <PostsPagePostHeader
+          title={title}
+          authorName="Kartavya Vashishtha"
+          authorUrl="https://github.com/kartva/"
+          postedAt={postedAt}
+        />
+        <div className={`${classes.postBody} ${classes.postContent}`}>
+          <ContentStyles
+            contentType="post"
+            ref={articleRef}
           >
-            {markdown}
-          </ReactMarkdown>
-        </article>
+            <div
+              id="postBody"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          </ContentStyles>
+        </div>
         <GistComments />
       </main>
-    </div>
+  );
+
+  return (
+    <MultiToCLayout
+      tocContext="post"
+      segments={[
+        {
+          toc: (
+            <TableOfContents
+              title={title}
+              sections={tocSections}
+              articleRef={articleRef}
+              embedded
+            />
+          ),
+          centralColumn,
+        },
+      ]}
+    />
   );
 }
