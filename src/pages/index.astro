@@ -4,8 +4,10 @@ import Discussion from "../components/Discussion.astro";
 import EssayBody from "../components/EssayBody.astro";
 import Hero from "../components/Hero.astro";
 
-const gistId = import.meta.env.PUBLIC_GIST_ID ?? "";
-const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? (gistId ? `https://gist.github.com/${gistId}` : "");
+const defaultGistId = "30c528420d68869dbcf376cd028fe038";
+const defaultGistUrl = "https://gist.github.com/kartva/30c528420d68869dbcf376cd028fe038";
+const gistId = import.meta.env.PUBLIC_GIST_ID ?? defaultGistId;
+const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? defaultGistUrl;
 ---
 
 <BaseLayout title="Optimizing Purdue CS">
@@ -25,7 +27,7 @@ const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? (gistId ? `https://gist.githu
 
     <aside class="toc-rail" aria-label="Table of contents">
       <div class="toc-rail__inner">
-        <h2 class="toc-rail__title">Optimizing Purdue CS</h2>
+        <h2 class="toc-rail__title" data-toc-rail-title>Optimizing Purdue CS</h2>
         <div class="toc-rail__body">
           <div class="toc-progress" aria-hidden="true">
             <div class="toc-progress__track"></div>

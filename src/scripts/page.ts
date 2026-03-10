@@ -23,6 +23,7 @@ const tocTargetSelector =
 const discussionCacheMaxAgeMs = 5 * 60 * 1000;
 const discussionCacheFallbackMaxAgeMs = 7 * 24 * 60 * 60 * 1000;
 let scrollSpyObserver: IntersectionObserver | null = null;
+let tocTitleObserver: IntersectionObserver | null = null;
 let progressListenersBound = false;
 const permalinkHeadingSelector = "article[data-article-body] h2, article[data-article-body] h3, article[data-article-body] h4, .discussion__header h2";
 
@@ -32,6 +33,16 @@ const createSlug = (value: string) =>
     .trim()
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-");
+
+const getHeadingText = (target: HTMLElement) => {
+  if (target.dataset.tocText) {
+    return target.dataset.tocText;
+  }
+
+  const clone = target.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll(".heading-permalink").forEach((node) => node.remove());
+  return clone.textContent?.trim() || "";
+};
 
 const syncNavigation = () => {
   const items = getTocItems();
@@ -67,7 +78,7 @@ const setupPermalinkButtons = () => {
   const headings = Array.from(document.querySelectorAll<HTMLElement>(permalinkHeadingSelector));
 
   for (const heading of headings) {
-    const headingText = heading.dataset.tocText || heading.textContent || "section";
+    const headingText = getHeadingText(heading) || "section";
 
     if (!heading.id) {
       heading.id = createSlug(headingText);
@@ -114,10 +125,10 @@ const setupPermalinkButtons = () => {
 const getTocItems = (): TocItem[] => {
   const targets = Array.from(document.querySelectorAll<HTMLElement>(tocTargetSelector));
   return targets.map((target) => {
-    const text = target.dataset.tocText || target.textContent || "";
+    const text = getHeadingText(target) || "section";
 
     if (!target.id) {
-      target.id = createSlug(text || "section");
+      target.id = createSlug(text);
     }
 
     return {
@@ -288,6 +299,28 @@ const setupDrawer = () => {
   });
 };
 
+const setupTocTitleVisibility = () => {
+  tocTitleObserver?.disconnect();
+
+  const heroTitle = document.querySelector<HTMLElement>("[data-hero-title]");
+  const tocTitle = document.querySelector<HTMLElement>("[data-toc-rail-title]");
+  if (!heroTitle || !tocTitle) return;
+
+  tocTitle.classList.remove("is-visible");
+
+  tocTitleObserver = new IntersectionObserver(
+    ([entry]) => {
+      tocTitle.classList.toggle("is-visible", !entry?.isIntersecting);
+    },
+    {
+      rootMargin: "0px 0px -12% 0px",
+      threshold: 0.1
+    }
+  );
+
+  tocTitleObserver.observe(heroTitle);
+};
+
 const formatDate = (value: string) =>
   new Date(value).toLocaleDateString(undefined, {
     year: "numeric",
@@ -441,6 +474,7 @@ const setupDiscussion = async () => {
 const init = () => {
   syncNavigation();
   setupPermalinkButtons();
+  setupTocTitleVisibility();
   setupDrawer();
   void setupDiscussion();
 };
