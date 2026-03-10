@@ -95,6 +95,9 @@ code {
 .toc-rail__inner {
   position: sticky;
   top: 24px;
+  height: calc(100vh - 48px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
 }
 
 .toc-rail__label,
@@ -116,12 +119,16 @@ code {
   font-weight: 500;
 }
 
-.toc-rail__scroll {
-  max-height: calc(100vh - 120px);
-  overflow: auto;
+.toc-rail__body {
   display: grid;
   grid-template-columns: 10px minmax(0, 1fr);
   gap: 16px;
+  min-height: 0;
+}
+
+.toc-rail__scroll {
+  min-height: 0;
+  overflow: auto;
   padding-right: 10px;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -141,6 +148,7 @@ code {
 .toc-progress {
   position: relative;
   width: 10px;
+  min-height: 0;
 }
 
 .toc-progress__track,
@@ -160,7 +168,7 @@ code {
   top: 0;
   height: 18%;
   background: rgba(49, 36, 24, 0.72);
-  transition: transform 180ms ease-out, height 180ms ease-out;
+  transition: top 180ms ease-out, height 180ms ease-out;
 }
 
 .toc-list__items {

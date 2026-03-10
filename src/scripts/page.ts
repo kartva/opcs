@@ -104,7 +104,7 @@ const setActiveHeading = (id: string) => {
 };
 
 const updateProgress = () => {
-  const article = document.querySelector<HTMLElement>("[data-reading-surface]");
+  const article = document.querySelector<HTMLElement>("[data-article-body]");
   const indicator = document.querySelector<HTMLElement>("[data-progress-indicator]");
   if (!article || !indicator) return;
 
@@ -115,11 +115,11 @@ const updateProgress = () => {
   const scrollRange = Math.max(articleHeight - viewportHeight, 1);
   const progress = Math.min(Math.max((window.scrollY - scrollTop) / scrollRange, 0), 1);
   const visibleRatio = Math.min(viewportHeight / Math.max(articleHeight, viewportHeight), 1);
-  const indicatorHeight = Math.max(visibleRatio * 100, 14);
+  const indicatorHeight = Math.min(Math.max(visibleRatio * 100, 14), 100);
   const offset = progress * (100 - indicatorHeight);
 
   indicator.style.height = `${indicatorHeight}%`;
-  indicator.style.transform = `translateY(${offset}%)`;
+  indicator.style.top = `${offset}%`;
 };
 
 const setupScrollSpy = () => {

@@ -27,12 +27,14 @@ const gistUrl = import.meta.env.PUBLIC_GIST_URL ?? (gistId ? `https://gist.githu
       <div class="toc-rail__inner">
         <p class="toc-rail__label">Essay map</p>
         <h2 class="toc-rail__title">Optimizing Purdue CS</h2>
-        <div class="toc-rail__scroll" data-toc-scroll>
+        <div class="toc-rail__body">
           <div class="toc-progress" aria-hidden="true">
             <div class="toc-progress__track"></div>
             <div class="toc-progress__indicator" data-progress-indicator></div>
           </div>
-          <nav class="toc-list" data-toc-desktop></nav>
+          <div class="toc-rail__scroll" data-toc-scroll>
+            <nav class="toc-list" data-toc-desktop></nav>
+          </div>
         </div>
       </div>
     </aside>
