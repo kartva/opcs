@@ -4,7 +4,27 @@ type TocItem = {
   depth: number;
 };
 
-const headingSelector = "article[data-article-body] h2, article[data-article-body] h3, article[data-article-body] h4";
+type GistComment = {
+  id: number;
+  body_html: string;
+  body: string;
+  created_at: string;
+  updated_at: string;
+  user: { avatar_url: string; html_url: string; login: string };
+};
+
+type DiscussionCache = {
+  savedAt: number;
+  comments: GistComment[];
+};
+
+const tocTargetSelector =
+  "article[data-article-body] h2, article[data-article-body] h3, article[data-article-body] h4, [data-toc-target]";
+const discussionCacheMaxAgeMs = 5 * 60 * 1000;
+const discussionCacheFallbackMaxAgeMs = 7 * 24 * 60 * 60 * 1000;
+let scrollSpyObserver: IntersectionObserver | null = null;
+let progressListenersBound = false;
+const permalinkHeadingSelector = "article[data-article-body] h2, article[data-article-body] h3, article[data-article-body] h4, .discussion__header h2";
 
 const createSlug = (value: string) =>
   value
@@ -13,17 +33,97 @@ const createSlug = (value: string) =>
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-");
 
-const getTocItems = (): TocItem[] => {
-  const headings = Array.from(document.querySelectorAll<HTMLHeadingElement>(headingSelector));
-  return headings.map((heading) => {
+const syncNavigation = () => {
+  const items = getTocItems();
+  const desktop = document.querySelector<HTMLElement>("[data-toc-desktop]");
+  const mobile = document.querySelector<HTMLElement>("[data-toc-mobile]");
+
+  if (!desktop || !mobile) return;
+
+  renderToc(desktop, items);
+  renderToc(mobile, items);
+  setupAnchors();
+  setupScrollSpy();
+};
+
+const copyText = async (value: string) => {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+
+  const input = document.createElement("textarea");
+  input.value = value;
+  input.setAttribute("readonly", "true");
+  input.style.position = "absolute";
+  input.style.left = "-9999px";
+  document.body.append(input);
+  input.select();
+  document.execCommand("copy");
+  input.remove();
+};
+
+const setupPermalinkButtons = () => {
+  const headings = Array.from(document.querySelectorAll<HTMLElement>(permalinkHeadingSelector));
+
+  for (const heading of headings) {
+    const headingText = heading.dataset.tocText || heading.textContent || "section";
+
     if (!heading.id) {
-      heading.id = createSlug(heading.textContent || "section");
+      heading.id = createSlug(headingText);
+    }
+
+    if (heading.querySelector(".heading-permalink")) {
+      continue;
+    }
+
+    heading.classList.add("has-permalink");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "heading-permalink";
+    button.setAttribute("aria-label", `Copy permalink to ${headingText}`);
+    button.title = "Copy permalink";
+
+    const label = document.createElement("span");
+    label.className = "sr-only";
+    label.textContent = "Copy permalink";
+    button.append(label);
+
+    button.addEventListener("click", async () => {
+      const url = new URL(window.location.href);
+      url.hash = heading.id;
+
+      try {
+        await copyText(url.toString());
+        button.classList.add("is-copied");
+        button.title = "Copied";
+        window.setTimeout(() => {
+          button.classList.remove("is-copied");
+          button.title = "Copy permalink";
+        }, 1200);
+      } catch {
+        button.title = "Copy failed";
+      }
+    });
+
+    heading.append(button);
+  }
+};
+
+const getTocItems = (): TocItem[] => {
+  const targets = Array.from(document.querySelectorAll<HTMLElement>(tocTargetSelector));
+  return targets.map((target) => {
+    const text = target.dataset.tocText || target.textContent || "";
+
+    if (!target.id) {
+      target.id = createSlug(text || "section");
     }
 
     return {
-      id: heading.id,
-      text: heading.textContent || "",
-      depth: Number.parseInt(heading.tagName.slice(1), 10)
+      id: target.id,
+      text,
+      depth: Number.parseInt(target.dataset.tocDepth || target.tagName.slice(1), 10)
     };
   });
 };
@@ -123,13 +223,15 @@ const updateProgress = () => {
 };
 
 const setupScrollSpy = () => {
-  const headings = Array.from(document.querySelectorAll<HTMLHeadingElement>(headingSelector));
-  if (!headings.length) return;
+  scrollSpyObserver?.disconnect();
 
-  let currentId = headings[0]?.id || "";
+  const targets = Array.from(document.querySelectorAll<HTMLElement>(tocTargetSelector));
+  if (!targets.length) return;
+
+  let currentId = targets[0]?.id || "";
   setActiveHeading(currentId);
 
-  const observer = new IntersectionObserver(
+  scrollSpyObserver = new IntersectionObserver(
     (entries) => {
       const visible = entries
         .filter((entry) => entry.isIntersecting)
@@ -146,10 +248,13 @@ const setupScrollSpy = () => {
     }
   );
 
-  headings.forEach((heading) => observer.observe(heading));
+  targets.forEach((target) => scrollSpyObserver?.observe(target));
   updateProgress();
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress);
+  if (!progressListenersBound) {
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    progressListenersBound = true;
+  }
 };
 
 const openDrawer = () => {
@@ -190,13 +295,13 @@ const formatDate = (value: string) =>
     day: "numeric"
   });
 
-const renderComment = (comment: {
-  body_html: string;
-  created_at: string;
-  user: { avatar_url: string; html_url: string; login: string };
-}) => {
+const renderComment = (comment: GistComment) => {
   const article = document.createElement("article");
   article.className = "comment-card";
+  article.id = `reader-note-${comment.id}`;
+  article.dataset.tocTarget = "";
+  article.dataset.tocText = comment.user.login;
+  article.dataset.tocDepth = "3";
   article.innerHTML = `
     <header class="comment-card__header">
       <img class="comment-card__avatar" src="${comment.user.avatar_url}" alt="" width="44" height="44" />
@@ -208,6 +313,54 @@ const renderComment = (comment: {
     <div class="comment-card__body">${comment.body_html}</div>
   `;
   return article;
+};
+
+const getDiscussionCacheKey = (gistId: string) => `gist-comments:${gistId}`;
+
+const loadDiscussionCache = (gistId: string): DiscussionCache | null => {
+  try {
+    const raw = window.localStorage.getItem(getDiscussionCacheKey(gistId));
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw) as Partial<DiscussionCache>;
+    if (!parsed || typeof parsed.savedAt !== "number" || !Array.isArray(parsed.comments)) {
+      return null;
+    }
+
+    return {
+      savedAt: parsed.savedAt,
+      comments: parsed.comments as GistComment[]
+    };
+  } catch {
+    return null;
+  }
+};
+
+const saveDiscussionCache = (gistId: string, comments: GistComment[]) => {
+  try {
+    const payload: DiscussionCache = {
+      savedAt: Date.now(),
+      comments
+    };
+
+    window.localStorage.setItem(getDiscussionCacheKey(gistId), JSON.stringify(payload));
+  } catch {
+    // Ignore storage failures and continue with network-backed rendering.
+  }
+};
+
+const renderDiscussionComments = (list: HTMLElement, status: HTMLElement, comments: GistComment[]) => {
+  list.innerHTML = "";
+
+  if (!comments.length) {
+    list.hidden = true;
+    status.hidden = false;
+    return;
+  }
+
+  comments.forEach((comment) => list.append(renderComment(comment)));
+  list.hidden = false;
+  status.hidden = true;
 };
 
 const setupDiscussion = async () => {
@@ -223,7 +376,26 @@ const setupDiscussion = async () => {
     return;
   }
 
-  status.textContent = "Loading comments from GitHub…";
+  const cached = loadDiscussionCache(gistId);
+  const cacheAge = cached ? Date.now() - cached.savedAt : Number.POSITIVE_INFINITY;
+
+  if (cached) {
+    renderDiscussionComments(list, status, cached.comments);
+    syncNavigation();
+
+    if (!cached.comments.length) {
+      status.innerHTML = `No comments yet. Post on <a href="${gistUrl}" target="_blank" rel="noreferrer">GitHub</a> and new replies will appear here.`;
+    }
+
+    if (cacheAge < discussionCacheMaxAgeMs) {
+      return;
+    }
+
+    status.hidden = false;
+    status.textContent = "Refreshing comments…";
+  } else {
+    status.textContent = "Loading comments from GitHub…";
+  }
 
   try {
     const response = await fetch(`https://api.github.com/gists/${gistId}/comments`, {
@@ -236,39 +408,40 @@ const setupDiscussion = async () => {
       throw new Error(`GitHub API returned ${response.status}`);
     }
 
-    const comments = (await response.json()) as Array<{
-      body_html: string;
-      body: string;
-      created_at: string;
-      user: { avatar_url: string; html_url: string; login: string };
-    }>;
+    const comments = (await response.json()) as GistComment[];
+    saveDiscussionCache(gistId, comments);
 
     if (!comments.length) {
       status.innerHTML = `No comments yet. Post on <a href="${gistUrl}" target="_blank" rel="noreferrer">GitHub</a> and new replies will appear here.`;
+      list.innerHTML = "";
+      list.hidden = true;
+      status.hidden = false;
+      syncNavigation();
       return;
     }
 
-    list.hidden = false;
-    status.hidden = true;
-    comments.forEach((comment) => list.append(renderComment(comment)));
+    renderDiscussionComments(list, status, comments);
+    syncNavigation();
   } catch (_error) {
+    if (cached && cacheAge < discussionCacheFallbackMaxAgeMs) {
+      if (!cached.comments.length) {
+        status.innerHTML = `No comments yet. Post on <a href="${gistUrl}" target="_blank" rel="noreferrer">GitHub</a> and new replies will appear here.`;
+      } else {
+        status.textContent = "Showing cached comments. GitHub could not be reached just now.";
+      }
+
+      status.hidden = false;
+      return;
+    }
+
     status.innerHTML = `Comments could not be loaded here. Continue on <a href="${gistUrl}" target="_blank" rel="noreferrer">GitHub</a>.`;
   }
 };
 
 const init = () => {
-  const items = getTocItems();
-  const desktop = document.querySelector<HTMLElement>("[data-toc-desktop]");
-  const mobile = document.querySelector<HTMLElement>("[data-toc-mobile]");
-
-  if (desktop && mobile) {
-    renderToc(desktop, items);
-    renderToc(mobile, items);
-    setupAnchors();
-    setupScrollSpy();
-    setupDrawer();
-  }
-
+  syncNavigation();
+  setupPermalinkButtons();
+  setupDrawer();
   void setupDiscussion();
 };
 
