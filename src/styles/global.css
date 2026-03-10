@@ -1,8 +1,8 @@
 :root {
-  --page-bg: #f5f0e6;
-  --page-bg-deep: #ebe3d4;
-  --panel: rgba(251, 246, 236, 0.76);
-  --panel-strong: rgba(248, 241, 229, 0.92);
+  --page-bg: #f7f4ee;
+  --page-bg-deep: #eee7dc;
+  --panel: rgba(252, 249, 243, 0.78);
+  --panel-strong: rgba(250, 246, 239, 0.92);
   --line: rgba(102, 81, 58, 0.18);
   --line-strong: rgba(85, 64, 45, 0.28);
   --text: #2f241c;
@@ -34,8 +34,8 @@ body {
   color: var(--text);
   font-family: var(--serif);
   background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 32%),
-    linear-gradient(180deg, #f7f2e8 0%, #f3ecdf 32%, #f1e9dc 100%);
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.68), transparent 34%),
+    linear-gradient(180deg, #faf7f2 0%, #f6f2eb 34%, #f3eee7 100%);
 }
 
 body.drawer-open {
@@ -98,17 +98,6 @@ code {
   height: calc(100vh - 48px);
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
-}
-
-.toc-rail__label,
-.section-label,
-.hero__kicker {
-  margin: 0 0 0.5rem;
-  color: var(--text-soft);
-  font-family: var(--ui);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .toc-rail__title {
@@ -371,8 +360,7 @@ code {
 .essay-body ol,
 .essay-body blockquote,
 .essay-body table,
-.essay-body pre,
-.essay-body .admonition {
+.essay-body pre {
   margin: 1.25rem 0;
 }
 
@@ -433,66 +421,6 @@ code {
 
 .essay-body tbody tr:last-child td {
   border-bottom: 0;
-}
-
-.admonition {
-  position: relative;
-  padding: 1.15rem 1.2rem 1.05rem 1.35rem;
-  border: 1px solid rgba(111, 88, 62, 0.14);
-  border-left-width: 3px;
-  border-radius: 18px;
-  background:
-    linear-gradient(180deg, rgba(255, 252, 246, 0.72), rgba(248, 241, 230, 0.9)),
-    rgba(249, 242, 231, 0.82);
-  box-shadow: 0 12px 28px rgba(77, 56, 36, 0.06);
-}
-
-.admonition::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(126, 101, 75, 0.06), transparent 22%);
-  pointer-events: none;
-}
-
-.admonition > * {
-  position: relative;
-  z-index: 1;
-}
-
-.admonition__label {
-  margin: 0 0 0.45rem;
-  color: var(--text-soft);
-  font-family: var(--ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.admonition__content > :first-child {
-  margin-top: 0;
-}
-
-.admonition__content > :last-child {
-  margin-bottom: 0;
-}
-
-.admonition--note {
-  border-left-color: rgba(104, 113, 133, 0.46);
-}
-
-.admonition--tip {
-  border-left-color: rgba(101, 122, 94, 0.5);
-}
-
-.admonition--important {
-  border-left-color: rgba(130, 96, 63, 0.54);
-}
-
-.admonition--warning,
-.admonition--caution {
-  border-left-color: rgba(146, 104, 66, 0.58);
 }
 
 .discussion {
