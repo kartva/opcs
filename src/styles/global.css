@@ -164,7 +164,7 @@ code {
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(95, 75, 56, 0.08);
 }
 
@@ -369,6 +369,11 @@ code {
   font-size: 0.94rem;
 }
 
+.hero__author {
+  color: var(--text);
+  font-weight: 400;
+}
+
 .hero__credit {
   color: rgba(58, 47, 36, 0.72);
   font-family: var(--ui);
@@ -393,11 +398,13 @@ code {
 .hero__credit--mobile {
   display: none;
   margin: 12px 12px 0;
-  padding: 0.9rem 1rem;
-  border-left: 2px solid rgba(90, 68, 50, 0.16);
-  background: rgba(250, 244, 233, 0.62);
+  max-width: 19rem;
+  margin-left: auto;
+  padding: 0.7rem 0.9rem;
+  background: rgba(250, 244, 233, 0.36);
   text-align: right;
-  border-radius: 0 16px 16px 0;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
 }
 
 .essay-frame {
@@ -760,7 +767,7 @@ code {
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: rgba(95, 75, 56, 0.08);
 }
 
