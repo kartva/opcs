@@ -1,7 +1,6 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://cart.moe",
-  base: "/opcs",
+  site: "https://opcs.cart.moe",
   output: "static"
 });
