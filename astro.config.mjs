@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://opcs.vercel.app",
+  site: "https://cart.moe",
+  base: "/opcs",
   output: "static"
 });

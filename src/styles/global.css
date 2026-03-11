@@ -20,9 +20,12 @@
   --shadow: 0 22px 60px rgba(77, 56, 36, 0.12);
   --shadow-soft: 0 12px 30px rgba(77, 56, 36, 0.08);
   --radius: 24px;
-  --serif:
+  --serif-display:
     "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", "TeX Gyre Pagella",
     Georgia, serif;
+  --serif:
+    "Noto Serif", Georgia, "Liberation Serif", "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, "URW Palladio L", "TeX Gyre Pagella", serif;
   --ui:
     "Baskerville", "Libre Baskerville", "Times New Roman", var(--serif);
   --ui-compact:
@@ -36,8 +39,6 @@
 html {
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -45,6 +46,8 @@ body {
   min-width: 320px;
   color: var(--text);
   font-family: var(--serif);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
   background:
     radial-gradient(circle at top, rgba(255, 255, 255, 0.68), transparent 34%),
     linear-gradient(180deg, #faf7f2 0%, #f6f2eb 34%, #f3eee7 100%);
@@ -129,7 +132,7 @@ code {
 .toc-rail__title {
   margin: 0 0 1.2rem;
   max-width: 14ch;
-  font-family: var(--ui-compact);
+  font-family: var(--serif-display);
   font-size: 1.35rem;
   line-height: 1.16;
   font-weight: 600;
@@ -302,11 +305,11 @@ code {
   align-items: center;
   gap: 0.42rem;
   color: var(--text-dim);
-  font-family: var(--ui-compact);
+  font-family: var(--serif);
   font-size: 0.91rem;
   line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0.005em;
+  font-weight: 400;
+  letter-spacing: 0;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -381,6 +384,7 @@ code {
 
 .hero__panel h1 {
   margin: 0;
+  font-family: var(--serif-display);
   font-size: clamp(2.8rem, 6vw, 5.6rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
