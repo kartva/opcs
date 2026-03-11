@@ -23,8 +23,9 @@ const tocTargetSelector =
 const discussionCacheMaxAgeMs = 5 * 60 * 1000;
 const discussionCacheFallbackMaxAgeMs = 7 * 24 * 60 * 60 * 1000;
 const mobileLayoutBreakpointPx = 900;
+const pageShellMaxWidthPx = 1440;
+const pageShellGutterPx = 40;
 const collapsedContextShellWidthPx = 1396;
-const minimumDesktopContextRailWidthPx = 200;
 let scrollSpyObserver: IntersectionObserver | null = null;
 let tocTitleObserver: IntersectionObserver | null = null;
 let progressListenersBound = false;
@@ -226,17 +227,8 @@ const shouldUseMobileContextPrompt = () => {
     return true;
   }
 
-  const pageShell = document.querySelector<HTMLElement>("[data-page-shell]");
-  const contextRail = document.querySelector<HTMLElement>(".context-rail");
-
-  if (!pageShell || !contextRail) {
-    return false;
-  }
-
-  const shellWidth = pageShell.getBoundingClientRect().width;
-  const contextRailWidth = contextRail.getBoundingClientRect().width;
-
-  return shellWidth <= collapsedContextShellWidthPx || contextRailWidth < minimumDesktopContextRailWidthPx;
+  const expandedShellWidth = Math.min(pageShellMaxWidthPx, window.innerWidth - pageShellGutterPx);
+  return expandedShellWidth <= collapsedContextShellWidthPx;
 };
 
 const syncContextLayout = () => {
