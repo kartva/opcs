@@ -251,10 +251,22 @@ const syncContextLayout = () => {
   return useMobilePrompt;
 };
 
+const syncMobileContextPromptPosition = () => {
+  const prompt = document.querySelector<HTMLElement>("[data-mobile-context-prompt]");
+  const essayBody = document.querySelector<HTMLElement>(".essay-body");
+
+  if (!prompt || !essayBody) return;
+
+  const rect = essayBody.getBoundingClientRect();
+  prompt.style.setProperty("--mobile-context-left", `${rect.left}px`);
+  prompt.style.setProperty("--mobile-context-width", `${rect.width}px`);
+};
+
 const updateProgress = () => {
   const article = document.querySelector<HTMLElement>("[data-article-body]");
   const indicator = document.querySelector<HTMLElement>("[data-progress-indicator]");
   const useMobileContextPrompt = syncContextLayout();
+  syncMobileContextPromptPosition();
 
   if (!article || !indicator) {
     updateMobileContextPrompt(null, useMobileContextPrompt);

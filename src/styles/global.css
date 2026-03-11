@@ -1,4 +1,11 @@
 :root {
+  --page-shell-max-width: 1440px;
+  --page-shell-gutter: 40px;
+  --page-shell-gap: 28px;
+  --collapsed-shell-max-width: 1160px;
+  --collapsed-shell-gutter: 32px;
+  --collapsed-toc-width: 240px;
+  --essay-measure: 46rem;
   --page-bg: #f7f4ee;
   --page-bg-deep: #eee7dc;
   --panel: rgba(252, 249, 243, 0.78);
@@ -75,17 +82,17 @@ code {
 }
 
 .page-shell {
-  width: min(1440px, calc(100vw - 40px));
+  width: min(var(--page-shell-max-width), calc(100vw - var(--page-shell-gutter)));
   margin: 0 auto;
   padding: 32px 0 72px;
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 860px) minmax(48px, 1fr);
-  gap: 28px;
+  gap: var(--page-shell-gap);
 }
 
 .page-shell.page-shell--collapsed-context {
-  width: min(1160px, calc(100vw - 32px));
-  grid-template-columns: 240px minmax(0, 1fr);
+  width: min(var(--collapsed-shell-max-width), calc(100vw - var(--collapsed-shell-gutter)));
+  grid-template-columns: var(--collapsed-toc-width) minmax(0, 1fr);
 }
 
 .essay-column {
@@ -425,7 +432,7 @@ code {
 
 .essay-body,
 .discussion {
-  width: min(100%, 46rem);
+  width: min(100%, var(--essay-measure));
   margin: 0 auto;
 }
 
@@ -750,6 +757,13 @@ code {
 
 .page-shell.page-shell--collapsed-context .mobile-context-prompt {
   display: block;
+  width: var(--mobile-context-width, min(100%, var(--essay-measure)));
+  inset-inline-start: var(--mobile-context-left, 12px);
+  inset-inline-end: auto;
+}
+
+.page-shell.page-shell--collapsed-context .mobile-context-prompt__inner {
+  width: 100%;
 }
 
 .mobile-context-prompt__inner {
@@ -827,8 +841,8 @@ code {
 
 @media (max-width: 1180px) {
   .page-shell {
-    width: min(1160px, calc(100vw - 32px));
-    grid-template-columns: 240px minmax(0, 1fr);
+    width: min(var(--collapsed-shell-max-width), calc(100vw - var(--collapsed-shell-gutter)));
+    grid-template-columns: var(--collapsed-toc-width) minmax(0, 1fr);
   }
 
   .context-rail {
@@ -1010,6 +1024,12 @@ code {
   .essay-body,
   .discussion {
     width: 100%;
+  }
+
+  .page-shell.page-shell--collapsed-context .mobile-context-prompt {
+    inset-inline: 12px;
+    left: auto;
+    right: auto;
   }
 }
 
