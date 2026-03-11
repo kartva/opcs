@@ -1,4 +1,0 @@
-[01:30:39.761] Server  ERROR   ⨯ Error: ENOENT: no such file or directory, open '/home/kart/43-Projects/opcs/.next/dev/server/app/_not-found/page/build-manifest.json'
-[01:30:39.820] Server  ERROR   Error: ENOENT: no such file or directory, scandir '/home/kart/43-Projects/opcs/src/app'
-[01:30:39.827] Server  ERROR   ⨯ "unhandledRejection:" Error: ENOENT: no such file or directory, scandir '/home/kart/43-Projects/opcs/src/app'
-[01:30:39.841] Server  ERROR   ⨯ "unhandledRejection: " Error: ENOENT: no such file or directory, scandir '/home/kart/43-Projects/opcs/src/app'
