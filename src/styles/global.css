@@ -25,6 +25,8 @@
     Georgia, serif;
   --ui:
     "Baskerville", "Libre Baskerville", "Times New Roman", var(--serif);
+  --ui-compact:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
 }
 
 * {
@@ -33,6 +35,9 @@
 
 html {
   scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -124,9 +129,11 @@ code {
 .toc-rail__title {
   margin: 0 0 1.2rem;
   max-width: 14ch;
+  font-family: var(--ui-compact);
   font-size: 1.35rem;
   line-height: 1.16;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -220,8 +227,9 @@ code {
 }
 
 .context-rail__copy a {
-  color: inherit;
+  color: rgba(47, 36, 28, 0.92);
   text-decoration-thickness: 0.08em;
+  font-weight: 600;
 }
 
 .context-rail__copy a:hover {
@@ -294,8 +302,11 @@ code {
   align-items: center;
   gap: 0.42rem;
   color: var(--text-dim);
-  font-size: 0.94rem;
-  line-height: 1.45;
+  font-family: var(--ui-compact);
+  font-size: 0.91rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.005em;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -359,7 +370,7 @@ code {
 }
 
 .hero__panel {
-  max-width: min(38rem, 78%);
+  max-width: min(30.5rem, 78%);
   padding: 28px 30px 26px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 28px;
@@ -382,7 +393,7 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1rem;
-  color: var(--text-dim);
+  color: rgba(58, 47, 36, 0.9);
   font-family: var(--ui);
   font-size: 0.94rem;
 }
@@ -390,10 +401,28 @@ code {
 .hero__author {
   color: var(--text);
   font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.hero__author svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+  flex: none;
+}
+
+.hero__author:hover,
+.hero__author:focus-visible {
+  color: var(--accent-deep);
 }
 
 .hero__credit {
-  color: rgba(58, 47, 36, 0.72);
+  color: rgba(58, 47, 36, 0.92);
   font-family: var(--ui);
   font-size: 0.84rem;
   line-height: 1.45;
@@ -410,7 +439,7 @@ code {
   text-align: right;
   padding: 0.7rem 0.9rem;
   border-radius: 16px;
-  background: rgba(250, 244, 233, 0.36);
+  background: rgba(250, 244, 233, 0.62);
   backdrop-filter: blur(10px);
 }
 
@@ -420,7 +449,7 @@ code {
   max-width: 13.6rem;
   margin-left: auto;
   padding: 0.7rem 0.9rem;
-  background: rgba(250, 244, 233, 0.36);
+  background: rgba(250, 244, 233, 0.62);
   text-align: right;
   border-radius: 16px;
   backdrop-filter: blur(10px);
@@ -996,8 +1025,8 @@ code {
 
   .hero__overlay {
     background:
-      linear-gradient(180deg, rgba(244, 237, 226, 0.18) 0%, rgba(244, 237, 226, 0.36) 24%, rgba(244, 237, 226, 0.94) 100%),
-      linear-gradient(90deg, rgba(244, 237, 226, 0.92) 0%, rgba(244, 237, 226, 0.58) 54%, rgba(244, 237, 226, 0.18) 100%);
+      linear-gradient(180deg, rgba(244, 237, 226, 0.08) 0%, rgba(244, 237, 226, 0.2) 24%, rgba(244, 237, 226, 0.84) 100%),
+      linear-gradient(90deg, rgba(244, 237, 226, 0.78) 0%, rgba(244, 237, 226, 0.34) 54%, rgba(244, 237, 226, 0.08) 100%);
   }
 
   .hero__content {
@@ -1007,6 +1036,8 @@ code {
   .hero__panel {
     max-width: none;
     padding: 22px 22px 20px;
+    background: rgba(250, 245, 237, 0.52);
+    backdrop-filter: blur(12px);
   }
 
   .hero__panel h1 {
